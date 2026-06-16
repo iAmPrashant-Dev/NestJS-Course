@@ -1,0 +1,36 @@
+import { Exclude } from 'class-transformer';
+import { AfterInsert, Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, UpdateDateColumn, AfterRemove, AfterUpdate } from 'typeorm'
+
+@Entity()
+export class User {
+    @PrimaryGeneratedColumn()
+    id: number;
+
+    @Column()
+    email: string;
+
+    @Column()
+    @Exclude()
+    password: string;
+
+    @CreateDateColumn()
+    createdAt: Date;
+
+    @UpdateDateColumn()
+    updatedAt: Date;
+
+    @AfterInsert()
+    logThisInsert() {
+        console.log('Just inserted', this.id)
+    }
+
+    @AfterRemove()
+    logThisRemove() {
+        console.log('Just removed', this.id)
+    }
+
+    @AfterUpdate()
+    logThisUpdate() {
+        console.log('Just updated', this.id)
+    }
+}
