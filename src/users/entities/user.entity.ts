@@ -1,5 +1,6 @@
 import { Exclude } from 'class-transformer';
-import { AfterInsert, Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, UpdateDateColumn, AfterRemove, AfterUpdate } from 'typeorm'
+import { Report } from 'src/reports/entities/report.entity';
+import { AfterInsert, Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, UpdateDateColumn, AfterRemove, AfterUpdate, OneToMany } from 'typeorm'
 
 @Entity()
 export class User {
@@ -12,6 +13,9 @@ export class User {
     @Column()
     @Exclude()
     password: string;
+
+    @OneToMany(()=>Report, (report)=>report.user)
+    reports: Report[]
 
     @CreateDateColumn()
     createdAt: Date;
